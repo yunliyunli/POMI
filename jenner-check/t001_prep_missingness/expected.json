@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T13:05:59.472731Z",
+  "_captured_run_id": "r_47481872b0e341b39e46c46e821a04c1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PAPER.PREP2 has 12 observations and 16 variables.",
+    "NOTE: The data set WORK.EX has 12 observations and 19 variables.",
+    "NOTE: The data set WORK.EX has 12 observations and 17 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

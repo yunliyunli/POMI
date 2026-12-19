@@ -1,0 +1,83 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the study data that paper.prep2 holds on the author's drive */
+5          libname paper '.';
+NOTE: Libref PAPER was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_47481872b0e341b39e46c46e821a04c1
+6          data paper.prep2;
+7            input study_id age_survey comrb c13 ghi_recurrence_scoren size ncode grade race high_risk insgroup education2 m6 k5 site27 inghi;
+8            datalines;
+21         ;
+22         run;
+
+NOTE: The data set PAPER.PREP2 has 12 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         DAta ex;
+24           Set paper.prep2;
+25           If ghi_recurrence_scoren=. then rs=0;
+26           Else rs=1;
+27           If rs=0 then chemo0=c13;
+28           If rs=1 then chemo1=c13;
+29           if 0 <= ghi_recurrence_scoren <= 18 then ghi = 1;
+30           if 18 < ghi_recurrence_scoren <= 30 then ghi = 2;
+31           if ghi_recurrence_scoren > 30 then ghi=3;
+32           If comrb>2 then comrb=2;
+33           drop inghi;
+34         Run;
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      4 at 29:33   4 at 30:33
+
+NOTE: There were 12 observations read from the data set PAPER.PREP2.
+NOTE: The data set WORK.EX has 12 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36
+37         Data ex;
+38         Set ex;
+39         keep age_survey comrb chemo0 chemo1 size ncode grade race  high_risk
+40         insgroup education2 m6 k5 ghi rs study_id chemo0 chemo1 site27;
+41         Run;
+
+NOTE: There were 12 observations read from the data set WORK.EX.
+NOTE: The data set WORK.EX has 12 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+42
+43         Proc sort data=ex;
+44         	by study_id;
+45         run;
+NOTE: There were 12 observations read from the data set WORK.EX.
+NOTE: The data set WORK.EX has 12 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         **********************Check amount of missigness*********************************;
+48         Proc means data=ex;
+49         	var age_survey comrb  chemo0 chemo1 ghi size ncode grade race
+50         		high_risk insgroup education2 m6 k5 rs ghi;
+51         Run;
+NOTE: There were 12 observations read from the data set WORK.EX.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
