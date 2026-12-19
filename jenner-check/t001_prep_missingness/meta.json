@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_prep_missingness",
+  "source_file": "impute_example_annotated_YL.sas",
+  "source_blob_sha": "c8851804d81aa225df0c7056ce4f5646272ae0b0",
+  "source_commit": "f3d75b6ea44dda40689861fd6cf98dc45142212e",
+  "notes": "Data prep, PROC SORT and missingness PROC MEANS from the script, unchanged; paper.prep2 replaced by a 12-row stand-in in autoexec.sas, libname path rewritten to '.'. The IVEware %impute loop is not included."
+}
